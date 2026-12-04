@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGENT ARCHITECT · AB-620 Quest</title>
+  <meta name="theme-color" content="#070b1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AB-620 Quest">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <header id="hud" class="hidden">
+    <div class="hud-left">
+      <button class="logo-btn" data-go="map" title="Mapa">◆ <span>AGENT ARCHITECT</span></button>
+    </div>
+    <div class="hud-mid">
+      <div class="lvl-badge" id="hud-lvl">1</div>
+      <div class="xp-wrap"><div class="xp-bar" id="hud-xpbar"></div><span id="hud-rank"></span></div>
+      <div class="hud-stat" title="Racha de días">🔥 <b id="hud-streak">0</b></div>
+      <div class="hud-stat" title="Preparación estimada">🎯 <b id="hud-ready">0%</b></div>
+    </div>
+    <div class="hud-right">
+      <button class="icon-btn" data-go="stats" title="Perfil y Bug Tracker">📊</button>
+      <button class="icon-btn" data-go="glossary" title="Glosario">📖</button>
+      <button class="icon-btn" id="btn-sync" title="Pasar partida a otro dispositivo">📲</button>
+      <button class="icon-btn" id="btn-sound" title="Sonido">🔊</button>
+    </div>
+  </header>
+  <main id="app"><div class="title-screen" id="gate">
+    <div class="title-logo orb"><span class="grad">AGENT<br>ARCHITECT</span></div>
+    <div class="sub">🔒 Contenido protegido. Introduce la contraseña para entrar.</div>
+    <form id="gf" style="display:flex;flex-direction:column;gap:14px;align-items:center">
+      <input class="name-input" id="pw" type="password" placeholder="Contraseña" autocomplete="current-password" autofocus>
+      <label class="muted" style="font-size:14px"><input type="checkbox" id="rem" checked> Recordar en este dispositivo</label>
+      <button class="btn big" type="submit">▶ ENTRAR</button>
+      <div id="gerr" style="color:var(--bad);min-height:1.2em"></div>
+    </form>
+  </div></main>
+  <div id="toast-wrap"></div>
+  <div id="modal" class="modal hidden"><div class="modal-card" id="modal-card"></div></div>
+<script>
+(() => {
+  const P = { salt: 'zy1nHgyZupjsYNM4piUB2g==', iv: 'mg1CuSe72S4V+Hfj', iter: 310000, v: 'bc5f82c348' };
+  const b = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const K = 'ab620_gate';
+  const $ = id => document.getElementById(id);
+  async function run(key) {
+    const buf = await (await fetch('app.enc?v=' + P.v)).arrayBuffer();
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b(P.iv) }, key, buf);
+    const s = document.createElement('script');
+    s.src = URL.createObjectURL(new Blob([pt], { type: 'text/javascript' }));
+    document.body.appendChild(s);
+  }
+  async function derive(pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b(P.salt), iterations: P.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+  }
+  const saved = localStorage.getItem(K);
+  if (saved) {
+    const [v, raw] = saved.split(':');
+    if (v === P.salt) crypto.subtle.importKey('raw', b(raw), 'AES-GCM', true, ['decrypt']).then(run).catch(() => localStorage.removeItem(K));
+    else localStorage.removeItem(K);
+  }
+  $('gf').onsubmit = async e => {
+    e.preventDefault(); $('gerr').textContent = 'Descifrando…';
+    try {
+      const key = await derive($('pw').value);
+      await run(key);
+      if ($('rem').checked) { const raw = new Uint8Array(await crypto.subtle.exportKey('raw', key)); localStorage.setItem(K, P.salt + ':' + btoa(String.fromCharCode(...raw))); }
+    } catch (err) { $('gerr').textContent = '❌ Contraseña incorrecta'; $('pw').select(); }
+  };
+})();
+</script>
+</body>
+</html>
