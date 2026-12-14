@@ -1,5 +1,5 @@
 /* Offline support: precache the game, serve from cache, refresh in background. */
-const CACHE = 'ab620quest-c404e6f968-r2';
+const CACHE = 'ab620quest-e511b9cf8b';
 const ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'app.enc', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
