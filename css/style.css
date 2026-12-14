@@ -388,3 +388,190 @@ main{padding-top:calc(84px + env(safe-area-inset-top,0px))}
 .q-source a{color:var(--c3);text-decoration:none;font-weight:700}
 .q-source a:hover{text-decoration:underline}
 @media (max-width:720px){.match-wrap{grid-template-columns:1fr}.tokens{position:sticky;top:0;z-index:2;background:var(--bg2);padding:8px;border-radius:12px;flex-direction:row;flex-wrap:wrap}.token{flex:1 1 45%;font-size:13.5px}}
+
+/* ============================================================
+   SIMULADOR DE SOFTWARE EMPRESARIAL (js/sim.js)
+   Look "enterprise" claro dentro del juego oscuro: la idea es que
+   se note que estás "dentro de otra aplicación".
+   ============================================================ */
+.sim-shell{--sb:#f6f8fc;--sl:#e1e5ee;--st:#1b1f2a;--sm:#5b6478;position:relative}
+.sim-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sim-exit{background:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px}
+.sim-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.sim-fidelity{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut);cursor:help}
+.sim-grow{flex:1}
+.sim-mode,.sim-prog{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.sim-prog{color:var(--c3);border-color:rgba(34,227,196,.4)}
+.sim-iconbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:16px}
+.sim-iconbtn.primary{border-color:var(--ok);background:rgba(46,229,157,.12)}
+
+/* Pestañas = aplicaciones distintas */
+.sim-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.sim-tab{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.04);font-size:13px;font-weight:700;color:var(--mut);white-space:nowrap}
+.sim-tab span{font-size:15px}
+.sim-tab.on{background:var(--sb);color:var(--st);border-color:var(--tc);box-shadow:inset 0 3px 0 var(--tc)}
+
+/* Ventana de la aplicación */
+.sim-window{position:relative;background:var(--sb);color:var(--st);border:1px solid var(--sl);border-radius:0 14px 14px 14px;overflow:hidden;box-shadow:var(--sh);min-height:420px}
+.sim-chrome{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--sl);font-size:12px;color:var(--sm);flex-wrap:wrap}
+.sim-url{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--sb);border:1px solid var(--sl);border-radius:999px;padding:3px 12px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sim-env{margin-left:auto;font-weight:600}
+.sim-body{display:grid;grid-template-columns:216px 1fr;min-height:380px}
+.sim-body.nonav{grid-template-columns:1fr}
+.sim-nav{background:#fff;border-right:1px solid var(--sl);padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.sim-navsep{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--sm);padding:8px 10px 4px;font-weight:800}
+.sim-nav button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--st)}
+.sim-nav button:hover{background:var(--sb)}
+.sim-nav button.on{background:rgba(91,140,255,.14);color:#1948b8;box-shadow:inset 3px 0 0 var(--ac)}
+.sim-main{padding:18px 20px 26px;min-width:0}
+.sim-crumb{font-size:12px;color:var(--sm);margin-bottom:6px}
+.sim-crumb i{opacity:.5;font-style:normal;margin:0 4px}
+.sim-screen-title{font-family:Inter,sans-serif;font-size:21px;font-weight:800;margin:0 0 14px;letter-spacing:0;color:var(--st)}
+
+/* Bloques */
+.sim-h{font-family:Inter,sans-serif;font-size:15px;font-weight:800;margin:18px 0 8px;letter-spacing:0;color:var(--st)}
+.sim-h2{font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;margin:14px 0 6px;color:var(--sm);text-transform:uppercase;letter-spacing:.05em}
+.sim-p{font-size:14px;line-height:1.55;margin:8px 0;color:var(--st)}
+.sim-sub{font-size:13px;color:var(--sm);margin:4px 0 12px;line-height:1.5}
+.sim-hr{border:0;border-top:1px solid var(--sl);margin:18px 0}
+.sim-alert{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:10px;font-size:13px;line-height:1.5;margin:10px 0;border:1px solid}
+.sim-alert .ic{flex:0 0 auto}
+.sim-alert.info{background:#eef4ff;border-color:#c5d8ff;color:#17365c}
+.sim-alert.warn{background:#fff6e5;border-color:#ffd99b;color:#6a4a05}
+.sim-alert.error{background:#ffeef0;border-color:#ffc2cb;color:#8a1026}
+.sim-alert.ok{background:#e9f9f1;border-color:#a9e6c8;color:#0d5c37}
+.sim-code{background:#141a2b;color:#d8e3ff;padding:13px 15px;border-radius:10px;font-size:12.5px;line-height:1.65;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sim-steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 16px;flex-wrap:wrap}
+.sim-steps li{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--sm);background:#fff;border:1px solid var(--sl);border-radius:999px;padding:5px 12px 5px 5px}
+.sim-steps li i{width:19px;height:19px;border-radius:50%;background:var(--sl);color:var(--sm);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800}
+.sim-steps li.past{color:#0d5c37;border-color:#a9e6c8} .sim-steps li.past i{background:#2ea36f;color:#fff}
+.sim-steps li.now{color:#1948b8;border-color:#9ebcff;font-weight:800} .sim-steps li.now i{background:#2563eb;color:#fff}
+.sim-kv{margin:12px 0;display:grid;gap:1px;background:var(--sl);border:1px solid var(--sl);border-radius:10px;overflow:hidden}
+.sim-kv>div{display:grid;grid-template-columns:200px 1fr;background:#fff}
+.sim-kv dt{padding:9px 13px;font-size:12.5px;color:var(--sm);font-weight:700}
+.sim-kv dd{padding:9px 13px;margin:0;font-size:13px;word-break:break-all}
+
+/* Campos */
+.sim-field{margin:12px 0;max-width:620px}
+.sim-field>label{display:block;font-size:12.5px;font-weight:700;margin-bottom:5px;color:var(--st)}
+.sim-field .req{color:#c0243c}
+.sim-inputrow{display:flex;gap:6px;align-items:stretch}
+.sim-field input,.sim-field select,.sim-field textarea{flex:1;min-width:0;width:100%;border:1px solid #b9c0d0;border-radius:7px;padding:9px 11px;font-size:14px;font-family:inherit;background:#fff;color:var(--st)}
+.sim-field input:focus,.sim-field select:focus,.sim-field textarea:focus{outline:2px solid #2563eb;outline-offset:-1px;border-color:#2563eb}
+.sim-field textarea{resize:vertical;line-height:1.5}
+.sim-field.bad input,.sim-field.bad textarea{border-color:#c0243c;background:#fff8f9}
+.sim-field small{display:block;font-size:11.5px;color:var(--sm);margin-top:5px;line-height:1.45}
+.sim-field small.e{color:#c0243c;font-weight:700}
+.sim-paste,.sim-copy{flex:0 0 auto;border:1px solid #b9c0d0;background:#fff;border-radius:7px;padding:0 11px;font-size:12px;font-weight:700;color:var(--st);white-space:nowrap}
+.sim-paste:hover,.sim-copy:hover{background:var(--sb);border-color:#2563eb;color:#1948b8}
+.sim-readbox{display:flex;gap:6px;align-items:stretch}
+.sim-readbox code{flex:1;min-width:0;background:#fff;border:1px solid var(--sl);border-radius:7px;padding:9px 11px;font-size:12.5px;word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}
+.sim-check{display:flex;gap:8px;align-items:center;font-size:13.5px}
+.sim-check input{flex:0 0 auto;width:auto}
+
+/* Botones y listas */
+.sim-btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 4px}
+.sim-btn{border:1px solid #b9c0d0;background:#fff;color:var(--st);border-radius:7px;padding:9px 17px;font-size:13.5px;font-weight:700}
+.sim-btn:hover:not(:disabled){background:var(--sb);border-color:#2563eb}
+.sim-btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.sim-btn.primary:hover:not(:disabled){background:#1d4fd0}
+.sim-btn.ghost{border-color:transparent;background:none;color:var(--sm)}
+.sim-btn:disabled{opacity:.45;cursor:not-allowed}
+.sim-list{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+.sim-item{display:flex;align-items:center;gap:11px;padding:12px 14px;background:#fff;border:1px solid var(--sl);border-radius:10px}
+.sim-item.clickable{cursor:pointer}
+.sim-item.clickable:hover{border-color:#2563eb;box-shadow:0 2px 10px rgba(37,99,235,.12)}
+.sim-item .ic{font-size:19px}
+.sim-item .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.sim-item .t b{font-size:14px}
+.sim-item .t span{font-size:12px;color:var(--sm)}
+.sim-badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--sb);border:1px solid var(--sl);color:var(--sm)}
+.sim-badge.ok{background:#e9f9f1;border-color:#a9e6c8;color:#0d5c37}
+.sim-badge.warn{background:#fff6e5;border-color:#ffd99b;color:#6a4a05}
+.sim-empty{color:var(--sm);font-size:13px;padding:14px;text-align:center}
+.sim-tablewrap{overflow-x:auto;margin:12px 0}
+.sim-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--sl);border-radius:10px;font-size:13px}
+.sim-table th{text-align:left;padding:9px 13px;background:var(--sb);border-bottom:1px solid var(--sl);font-size:12px;color:var(--sm)}
+.sim-table td{padding:9px 13px;border-bottom:1px solid var(--sl);word-break:break-all}
+.sim-panel{background:#fff;border:1px solid var(--sl);border-radius:10px;padding:14px;margin:12px 0}
+.sim-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* Diálogo */
+/* Con un diálogo abierto la ventana crece: en el móvil el diálogo ocupa toda la ventana. */
+.sim-window.has-dlg{min-height:min(660px,88vh)}
+.sim-dlg-shade{position:absolute;inset:0;background:rgba(14,20,35,.42);z-index:4}
+.sim-dialog{position:absolute;z-index:5;left:50%;top:18px;transform:translateX(-50%);width:min(560px,calc(100% - 28px));max-height:calc(100% - 36px);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.sim-dialog.wide{width:min(720px,calc(100% - 28px))}
+.sim-dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--sl);position:sticky;top:0;background:#fff;z-index:1}
+.sim-dlg-head b{font-size:16px}
+.sim-dlg-head button{border:0;background:none;font-size:17px;color:var(--sm)}
+.sim-dlg-body{padding:16px 18px 20px}
+
+/* Portapapeles, avisos y entrenador (flotan sobre el juego, no sobre la app) */
+.sim-clip{display:flex;align-items:center;gap:9px;margin-top:10px;padding:8px 13px;border:1px dashed var(--line);border-radius:10px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.sim-clip code{font-size:11.5px;color:var(--c3);word-break:break-all}
+/* Los avisos del sistema son el momento de aprendizaje: van fijos abajo, siempre visibles. */
+.sim-flash{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;width:min(640px,calc(100vw - 24px));display:flex;gap:10px;align-items:flex-start;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:rgba(16,22,46,.97);backdrop-filter:blur(10px);box-shadow:0 14px 44px rgba(0,0,0,.55);font-size:13.5px;line-height:1.5}
+.sim-flash small{display:block;margin-top:5px;color:var(--mut);font-size:12.5px}
+.sim-flash.ok{border-color:rgba(46,229,157,.5);background:rgba(46,229,157,.1)}
+.sim-flash.error{border-color:rgba(255,77,109,.55);background:rgba(255,77,109,.1)}
+.sim-flash.warn{border-color:rgba(255,201,77,.55);background:rgba(255,201,77,.1)}
+.sim-flash button{margin-left:auto;border:0;background:none;color:var(--mut);font-size:15px}
+.sim-coach{position:relative;margin-top:10px;padding:13px 40px 13px 15px;border-radius:12px;border:1px solid rgba(176,107,255,.45);background:rgba(176,107,255,.1);font-size:13.5px;line-height:1.5}
+.sim-coach small{display:block;margin-top:5px;color:var(--mut);font-size:12.5px}
+.sim-where{display:inline-block;margin-top:7px;font-size:12px;color:var(--c3)}
+.sim-coach button{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--mut)}
+
+/* Objetivo y resultado */
+.sim-overlay{position:fixed;inset:0;z-index:40;background:rgba(5,8,20,.72);display:grid;place-items:center;padding:18px;backdrop-filter:blur(4px)}
+.sim-overcard{background:var(--card2);border:1px solid var(--line);border-radius:var(--r);padding:24px;max-width:620px;max-height:88vh;overflow:auto;box-shadow:var(--sh)}
+.sim-brief{font-size:14.5px;line-height:1.6}
+.sim-brief p{margin:10px 0}
+.sim-warnline{color:var(--warn)}
+.sim-objlist{font-size:13.5px;line-height:1.6;color:var(--mut);padding-left:20px}
+.sim-fidnote{margin-top:14px;font-size:12px;color:var(--mut);border-left:3px solid var(--c2);padding:8px 12px;background:rgba(255,255,255,.04);border-radius:0 8px 8px 0;line-height:1.5}
+.sim-result{max-width:760px;margin:0 auto}
+.sim-scorerow{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}
+.sim-scorerow>div{flex:1;min-width:110px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px}
+.sim-scorerow b{display:block;font-size:26px;font-family:Orbitron,sans-serif}
+.sim-scorerow span{font-size:11.5px;color:var(--mut)}
+.sim-checks{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.sim-chk{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-size:13.5px}
+.sim-chk.on{border-color:rgba(46,229,157,.45);background:rgba(46,229,157,.07)}
+.sim-chk.off{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.06)}
+.sim-chk small{display:block;color:var(--mut);font-size:12.5px;margin-top:4px;line-height:1.45}
+.sim-errlist{display:flex;flex-direction:column;gap:6px}
+.sim-errlist>div{padding:10px 12px;border-radius:9px;background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.28);font-size:13px}
+.sim-errlist small{display:block;color:var(--mut);margin-top:4px;line-height:1.45}
+.sim-debrief{margin-top:16px;font-size:13.5px;line-height:1.65}
+.sim-debrief ul{padding-left:20px} .sim-debrief li{margin:7px 0}
+.sim-debrief code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px;font-size:12px}
+.sim-sources{margin-top:14px;font-size:12.5px;color:var(--mut)}
+
+/* Tarjetas de selección de escenario */
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:14px}
+.sim-card h4{margin:0 0 4px;font-size:16px;font-family:Inter,sans-serif;letter-spacing:0}
+.sim-card .meta{font-size:12px;color:var(--mut);margin-bottom:10px}
+.sim-modebtns{display:flex;gap:7px;flex-wrap:wrap}
+.sim-modebtns .btn.done{border:1px solid var(--ok)}
+
+/* ---- Móvil: la navegación lateral pasa a ser una tira horizontal ---- */
+@media(max-width:760px){
+  .sim-body{grid-template-columns:1fr}
+  .sim-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--sl);padding:7px;gap:5px;-webkit-overflow-scrolling:touch}
+  .sim-nav .sim-navsep{display:none}
+  .sim-nav button{width:auto;flex:0 0 auto;white-space:nowrap;font-size:12.5px;padding:8px 11px}
+  .sim-nav button.on{box-shadow:inset 0 -3px 0 var(--ac)}
+  .sim-main{padding:14px 14px 22px}
+  .sim-kv>div{grid-template-columns:1fr} .sim-kv dt{padding-bottom:0} .sim-kv dd{padding-top:3px}
+  .sim-cols{grid-template-columns:1fr}
+  .sim-dialog{left:0;transform:none;top:0;width:100%;max-height:100%;border-radius:0}
+  .sim-window{border-radius:0 12px 12px 12px;min-height:unset}
+  .sim-tab{padding:8px 11px;font-size:12px}
+  .sim-screen-title{font-size:18px}
+  .sim-btn{flex:1;min-width:46%;text-align:center}
+  .sim-field{max-width:100%}
+}
+
+/* QR para pasar la partida del PC al móvil */
+.qr-box{background:#fff;padding:12px;border-radius:12px;max-width:404px;margin:10px auto;box-shadow:0 8px 28px rgba(0,0,0,.35)}
